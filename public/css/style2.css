@@ -1,0 +1,302 @@
+/* ========================================= */
+/* 0. RESET & ESTILOS GERAIS */
+/* ========================================= */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Cores do projeto */
+    --cor-primaria: #1A237E; /* Azul escuro do botão principal */
+    --cor-fundo-pagina: #f4f6f9; /* Cinza claro suave */
+    --cor-sombra: rgba(0, 0, 0, 0.1);
+    --cor-borda-input: #e0e0e0;
+    --cor-texto-principal: #333;
+    --cor-texto-secundario: #757575;
+}
+
+.padrao-letra {
+    font-family: 'Arial', sans-serif;
+    color: var(--cor-texto-principal);
+}
+
+/* ========================================= */
+/* 1. LAYOUT PRINCIPAL (Com Display Grid) */
+/* ========================================= */
+
+.fundo-pagina {
+    background-color: var(--cor-fundo-pagina);
+    min-height: 100vh;
+    
+    /* Adicionamos um padding vertical mínimo para garantir o respiro */
+    padding: 40px 0; 
+    
+    /* Usa GRID para centralizar o conteúdo perfeitamente no centro da tela */
+    display: grid; 
+    place-items: center; /* Centraliza o item principal (box-aqui) */
+}
+
+/* CONTAINER DO FORMULÁRIO (O box branco) */
+.box-aqui {
+    width: 90%;
+    max-width: 400px; /* Largura máxima, como na imagem */
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--cor-sombra);
+    margin: 0; /* Garante que o Grid faça a centralização */
+    
+    /* Usa FLEXBOX para empilhar todos os elementos internos */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza os itens horizontalmente */
+    gap: 20px; /* Espaçamento entre os principais blocos do formulário */
+}
+
+/* ========================================= */
+/* 2. ESTILOS DO HEADER (Part1) */
+/* ========================================= */
+.Part1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.img-geral {
+    width: 60px; /* Tamanho da logo */
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.titulo-principal {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.Paragrafo {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 5px;
+}
+
+/* ========================================= */
+/* 2B. ESTILOS DA PÁGINA DE RECUPERAÇÃO/CADASTRO */
+/* ========================================= */
+
+.Part-top {
+    width: 100%;
+    /* Usa Flexbox para garantir que o link volte à esquerda */
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px; 
+}
+
+.link-voltar {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    
+    /* Usa Flexbox para alinhar o ícone e o texto */
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+}
+
+.link-voltar:hover {
+    color: var(--cor-primaria);
+}
+
+.Part2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px; 
+}
+
+.Paragrafo-central {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+    margin-bottom: 25px; 
+}
+
+
+/* ========================================= */
+/* 3. BOTÕES E SEPARADOR */
+/* ========================================= */
+
+/* Botão Google */
+.btn-social {
+    width: 100%;
+    padding: 12px;
+    background-color: white;
+    border: 1px solid var(--cor-borda-input);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    
+    /* Usa FLEXBOX para alinhar ícone e texto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-social:hover {
+    background-color: #f7f7f7;
+}
+
+/* Adicionado para colorir o Ícone do Google */
+.icone-google-colorido {
+    background: conic-gradient(
+        from -45deg,
+        #4285F4 0deg, 
+        #4285F4 115deg, 
+        #34A853 115deg, 
+        #34A853 180deg, 
+        #FBBC05 180deg, 
+        #FBBC05 245deg, 
+        #EA4335 245deg, 
+        #EA4335 360deg
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold; 
+}
+
+/* Divisor OR */
+.div-separa {
+    width: 100%;
+    /* Usa FLEXBOX para centralizar o texto OR na linha */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 10px 0;
+    color: var(--cor-texto-secundario);
+}
+
+.div-separa::before,
+.div-separa::after {
+    content: '';
+    flex-grow: 1; /* Faz as linhas laterais ocuparem o espaço restante */
+    background-color: var(--cor-borda-input);
+    height: 1px;
+    margin: 0 8px;
+}
+
+.texto-separador {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--cor-texto-secundario);
+}
+
+/* ========================================= */
+/* 4. FORMULÁRIO E INPUTS (Com Flexbox) */
+/* ========================================= */
+
+.form-cadastro {
+    width: 100%;
+    /* Usa FLEXBOX para empilhar rótulos e caixas de input */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaçamento entre os grupos de input */
+}
+
+.rotulo-campo {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: block; 
+    color: var(--cor-texto-secundario);
+}
+
+.box-input {
+    width: 100%;
+    border: 1px solid var(--cor-borda-input);
+    border-radius: 6px;
+    padding: 0 15px;
+    
+    /* Usa FLEXBOX para alinhar ícone e campo de input na horizontal */
+    display: flex;
+    align-items: center;
+}
+
+.icone-input {
+    color: var(--cor-texto-secundario);
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+.campo-input {
+    flex-grow: 1; /* Faz o input preencher o espaço restante */
+    padding: 12px 0;
+    border: none;
+    outline: none; 
+    font-size: 1rem;
+}
+
+/* Botão Entrar */
+.btn-entrar {
+    width: 100%;
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #0d1252; 
+}
+
+
+/* ========================================= */
+/* 5. RODAPÉ DO FORMULÁRIO (Com Flexbox) */
+/* ========================================= */
+
+.rodape-form {
+    width: 100%;
+    margin-top: 10px;
+    
+    /* Usa FLEXBOX para alinhar os links e textos */
+    display: flex;
+    justify-content: flex-start; /* Alinha à esquerda */
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.link-rodape, .link-cadastro {
+    text-decoration: none;
+    color: var(--cor-texto-secundario);
+    transition: color 0.2s;
+}
+
+.link-rodape:hover, .link-cadastro:hover {
+    color: var(--cor-primaria);
+}
+
+.texto-rodape {
+    color: var(--cor-texto-secundario);
+}
+
+.link-cadastro {
+    font-weight: 600; 
+    margin-left: 5px;
+}
+
+.espaco {
+    flex-grow: 1; 
+}
